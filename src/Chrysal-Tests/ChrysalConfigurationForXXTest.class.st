@@ -294,6 +294,34 @@ ChrysalConfigurationForXXTest >> testImportFromString [
 	self assert: conf newLine equals: UnixPlatform new lineEnding
 ]
 
+{ #category : 'tests - value types' }
+ChrysalConfigurationForXXTest >> testImportNegativeNumberGivenAsAString [
+
+	| conf |
+	conf := self configurationClass newFromString: '{ "headingLevelOffset" : "-1" }'.
+	self assert: conf headingLevelOffset equals: -1
+]
+
+{ #category : 'tests - errors' }
+ChrysalConfigurationForXXTest >> testImportNumberFollowedByTextRaisesError [
+
+	self should: [ self configurationClass newFromString: '{ "headingLevelOffset" : "3x" }' ] raise: ChrysalInvalidValue
+]
+
+{ #category : 'tests - value types' }
+ChrysalConfigurationForXXTest >> testImportNumberGivenAsAString [
+
+	| conf |
+	conf := self configurationClass newFromString: '{ "headingLevelOffset" : "3" }'.
+	self assert: conf headingLevelOffset equals: 3
+]
+
+{ #category : 'tests - errors' }
+ChrysalConfigurationForXXTest >> testImportWordForANumberRaisesError [
+
+	self should: [ self configurationClass newFromString: '{ "headingLevelOffset" : "three" }' ] raise: ChrysalInvalidValue
+]
+
 { #category : 'tests - composite' }
 ChrysalConfigurationForXXTest >> testList [
 	|  config list |

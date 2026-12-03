@@ -2,12 +2,13 @@
 Now introduce Chrysal-Runtime package containing a simple class whose other configurations will be subclass of. 
 "
 Class {
-	#name : #BaselineOfChrysal,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfChrysal
+	#name : 'BaselineOfChrysal',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfChrysal',
+	#package : 'BaselineOfChrysal'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfChrysal >> baseline: spec [
 	<baseline>
 	spec

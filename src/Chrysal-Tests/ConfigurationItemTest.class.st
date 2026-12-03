@@ -87,6 +87,16 @@ ConfigurationItemTest >> testNumber [
 ]
 
 { #category : 'tests' }
+ConfigurationItemTest >> testNumberWithoutDefaultIsNil [
+
+	| item |
+	item := NumberConfigurationItem new
+		        propertyName: #paragraphLevel;
+		        yourself.
+	self assert: item defaultDomainValueString equals: 'nil'
+]
+
+{ #category : 'tests' }
 ConfigurationItemTest >> testSettingDefaultAbsolutePath [
 	| item |
 	item := PathConfigurationItem new

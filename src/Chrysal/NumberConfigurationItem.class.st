@@ -23,8 +23,15 @@ NumberConfigurationItem >> defaultDomainValueString [
 ]
 
 { #category : 'accessing' }
-NumberConfigurationItem >> domainValueConversionString [
-	"Returns a string representing the conversion of a value from the configuration writer world to Pharo. aValue is the parameter representing the object to be converted"
+NumberConfigurationItem >> defaultValue [
+	"A number property declared without a default answers nil when the configuration file does not give it, so its users can tell an absent value from any number."
 
-	^ '^ aValue'
+	^ nil
+]
+
+{ #category : 'accessing' }
+NumberConfigurationItem >> domainValueConversionString [
+	"Returns a string representing the conversion of a value from the configuration writer world to Pharo. aValue is the parameter representing the object to be converted: a number, or a string holding one, else ChrysalConfiguration>>numberFrom:named: signals ChrysalInvalidValue."
+
+	^ '^ self numberFrom: aValue named: #' , propertyName
 ]
